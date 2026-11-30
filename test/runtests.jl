@@ -357,3 +357,21 @@ end
     @test F_from_pklu isa LUSOL.LUSOLFactorization
     @test F_from_pklu \ b ≈ A \ b
 end
+@testset "README examples" begin
+    readme = read(joinpath(@__DIR__, "..", "README.md"), String)
+    # Extrahiert alle ```julia ... ``` Blöcke
+    blocks = [m.captures[1] for m in eachmatch(r"```julia\(\r?\n(.*?)\r\)?\n```"s, readme)]
+
+    mktempdir() do dir
+        for (i, code) in enumerate(blocks)
+            file = joinpath(dir, "example_$i.jl")
+            write(file, code)
+            @testset "Block $i" begin
+                # Führt jeden Block in einem isolierten Modul aus
+                @eval Module() begin
+                    Base.include(@__MODULE__, $file)
+                end
+            end
+        end
+    end
+end

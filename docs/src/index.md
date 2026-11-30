@@ -16,7 +16,7 @@ A Julia wrapper for the Fortran 90 sparse LU factorization and rank-1 / column u
 ## Quick Start
 
 ```julia
-using LUSOL, SparseArrays, LinearAlgebra
+import LUSOL, SparseArrays, LinearAlgebra
 
 A = sprand(50, 50, 0.1) + 5I
 b = rand(50)

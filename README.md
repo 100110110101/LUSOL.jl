@@ -2,7 +2,9 @@
 
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://100110110101.github.io/LUSOL.jl/stable/)
 [![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://100110110101.github.io/LUSOL.jl/dev/)
-[![Build Status](https://github.com/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/actions/workflows/CI.yml?query=branch%3Amaster)
+[![Build Status](https://github.com/100110110101/LUSOL.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/100110110101/LUSOL.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/100110110101/LUSOL.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/100110110101/LUSOL.jl)
+
 
 A Julia wrapper for the Fortran 90 sparse LU factorization and rank-1 / column update library [**LUSOL latest Version by Jacob Williams**](https://github.com/jacobwilliams/lusol/) (originally developed by Michael Saunders, Philip Gill, and Walter Murray at Stanford SOL [**LUSOL early versions**](https://web.stanford.edu/group/SOL/software/lusol/)), powered cross-platform by [**LUSOL_jll**](https://github.com/JuliaBinaryWrappers/LUSOL_jll.jl).
 
@@ -13,7 +15,7 @@ A Julia wrapper for the Fortran 90 sparse LU factorization and rank-1 / column u
 Until `LUSOL.jl` is registered in the Julia General Registry, install it directly from GitHub via the Julia package manager (`]`):
 
 ```julia
-pkg> add https://github.com
+pkg> add https://github.com/100110110101/LUSOL.jl
 ```
 
 ## Quick Start
@@ -23,7 +25,7 @@ pkg> add https://github.com
 `LUSOL.lu` computes a sparse LU factorization $A[p, q] = L \cdot U$ and integrates with Julia's standard `LinearAlgebra` API:
 
 ```julia
-using LUSOL, SparseArrays, LinearAlgebra
+import LUSOL, SparseArrays, LinearAlgebra
 
 A = sprand(100, 100, 0.05) + 5I
 b = rand(100)
@@ -83,4 +85,4 @@ F_updated_3 = singlecolumnupdate(F_klu, j, anew)
 
 ## Acknowledgments
 
-* Underlying Fortran 90 implementation by [Jacob Williams (`jacobwilliams/lusol`)](https://github.com), based on the original Stanford SOL LUSOL package by Michael A. Saunders et al.
+* Underlying Fortran 90 implementation by [Jacob Williams (`jacobwilliams/lusol`)](https://github.com/jacobwilliams/lusol), based on the original Stanford SOL LUSOL package by Michael A. Saunders et al.
