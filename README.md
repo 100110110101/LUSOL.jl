@@ -1,10 +1,7 @@
 # LUSOL
 
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://100110110101.github.io/LUSOL.jl/stable/)
-[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://100110110101.github.io/LUSOL.jl/dev/)
-[![Build Status](https://github.com/100110110101/LUSOL.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/100110110101/LUSOL.jl/actions/workflows/CI.yml?query=branch%3Amain)
-[![Coverage](https://codecov.io/gh/100110110101/LUSOL.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/100110110101/LUSOL.jl)
-
+[![CI](https://github.com)](https://github.com)
+[![Coverage](https://codecov.io)](https://codecov.io)
 
 A Julia wrapper for the Fortran 90 sparse LU factorization and rank-1 / column update library [**LUSOL latest Version by Jacob Williams**](https://github.com/jacobwilliams/lusol/) (originally developed by Michael Saunders, Philip Gill, and Walter Murray at Stanford SOL [**LUSOL early versions**](https://web.stanford.edu/group/SOL/software/lusol/)), powered cross-platform by [**LUSOL_jll**](https://github.com/JuliaBinaryWrappers/LUSOL_jll.jl).
 
@@ -15,7 +12,7 @@ A Julia wrapper for the Fortran 90 sparse LU factorization and rank-1 / column u
 Until `LUSOL.jl` is registered in the Julia General Registry, install it directly from GitHub via the Julia package manager (`]`):
 
 ```julia
-pkg> add https://github.com/100110110101/LUSOL.jl
+pkg> add LUSOL
 ```
 
 ## Quick Start
