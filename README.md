@@ -47,8 +47,8 @@ Update an existing factorization without re-factorizing from scratch:
 # Replace column j of A: A[:, j] = anew
 j = 10
 anew = sprand(100, 0.1)
-F_col = singlecolumnupdate(F, j, anew)   # returns updated copy
-singlecolumnupdate!(F, j, anew)          # updates F in-place
+F_col = LUSOL.singlecolumnupdate(F, j, anew)   # returns updated copy
+LUSOL.singlecolumnupdate!(F, j, anew)          # updates F in-place
 
 # Symmetric rank-1 / low-rank update: A ← A + C * C'
 c = sprand(100, 0.1)
@@ -58,26 +58,26 @@ LUSOL.lowrankupdate!(F, c)               # updates F in-place
 
 ### 3. Seamless Interoperability with UMFPACK, CHOLMOD & KLU
 
-Already have a factorization from `LinearAlgebra.lu` (`UmfpackLU`), `cholesky` / `ldlt` (`CHOLMOD.Factor`), `KLU.jl`, or `PureKLU.jl`? Pass it directly to `LUSOL.lu`, `singlecolumnupdate`, or `LUSOL.lowrankupdate` to convert its factors in $\mathcal{O}(\text{nnz})$ time without re-factorizing $A$:
+Already have a factorization from `LinearAlgebra.lu` (`UmfpackLU`), `cholesky` / `ldlt` (`CHOLMOD.Factor`), `KLU.jl`, or `PureKLU.jl`? Pass it directly to `LUSOL.lu`, `LUSOL.singlecolumnupdate`, or `LUSOL.lowrankupdate` to convert its factors in $\mathcal{O}(\text{nnz})$ time without re-factorizing $A$:
 
 ```julia
 # From Julia stdlib UMFPACK or CHOLMOD
 F_umf  = LinearAlgebra.lu(A)
 F_chol = LinearAlgebra.cholesky(A' * A + 5I)
 
-F_updated_1 = singlecolumnupdate(F_umf, j, anew)
+F_updated_1 = LUSOL.singlecolumnupdate(F_umf, j, anew)
 F_updated_2 = LUSOL.lowrankupdate(F_chol, c)
 
 # Via automatic Package Extensions when KLU or PureKLU is loaded
 using KLU
 F_klu = KLU.klu(A)
-F_updated_3 = singlecolumnupdate(F_klu, j, anew)
+F_updated_3 = LUSOL.singlecolumnupdate(F_klu, j, anew)
 ```
 
 ## Exported Functions
 
 * `LUSOL.lu(A; check=true, kwargs...)` / `LUSOL.lu(F; kwargs...)`
-* `singlecolumnupdate(F, j, anew; kwargs...)` & `singlecolumnupdate!(F, j, anew)`
+* `LUSOL.singlecolumnupdate(F, j, anew; kwargs...)` & `LUSOL.singlecolumnupdate!(F, j, anew)`
 * `LUSOL.lowrankupdate(F, C; kwargs...)` & `LUSOL.lowrankupdate!(F, C)`
 
 ## Acknowledgments
